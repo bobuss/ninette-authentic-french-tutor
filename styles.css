@@ -1005,6 +1005,179 @@ body[data-seasonal-effect="halloween"] > .seasonal-effect::before {
     right: 7%;
 }
 
+body[data-seasonal-effect="christmas"] > .seasonal-effect::before {
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(14, 46, 34, .16) 100%);
+    content: "";
+    inset: 0;
+    position: absolute;
+}
+
+.seasonal-xmas-static {
+    position: absolute;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 4px 6px rgba(20, 35, 25, .28));
+}
+
+.seasonal-xmas-garland-top {
+    top: -1.2vw;
+    left: 50%;
+    width: min(52vw, 740px);
+    transform: translateX(-50%);
+}
+
+.seasonal-xmas-garland-left,
+.seasonal-xmas-garland-right {
+    top: 0;
+    width: auto;
+    height: min(68vh, 36vw);
+}
+
+.seasonal-xmas-garland-left {
+    left: 0;
+}
+
+.seasonal-xmas-garland-right {
+    right: 0;
+}
+
+.seasonal-xmas-garland-bottom {
+    bottom: 0;
+    left: 50%;
+    width: min(58vw, 780px);
+    transform: translateX(-50%);
+}
+
+.seasonal-xmas-snowman {
+    bottom: 0;
+    left: 1vw;
+    width: clamp(64px, 8vw, 124px);
+}
+
+.seasonal-xmas-gift {
+    bottom: 0;
+    left: 9vw;
+    width: clamp(46px, 5.5vw, 84px);
+}
+
+.seasonal-xmas-gingerbread-house {
+    bottom: 0;
+    right: 1vw;
+    width: clamp(70px, 9vw, 140px);
+}
+
+.seasonal-xmas-rocking-horse {
+    bottom: 0;
+    right: 10vw;
+    width: clamp(56px, 7vw, 104px);
+}
+
+.seasonal-snowflake {
+    position: absolute;
+    top: -3vh;
+    left: var(--snow-left);
+    width: var(--snow-size);
+    height: var(--snow-size);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, .85) 45%, rgba(255, 255, 255, 0) 72%);
+    box-shadow: 0 0 3px rgba(110, 140, 160, .55);
+    opacity: var(--snow-opacity);
+    will-change: transform;
+    animation: seasonal-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+.seasonal-xmas-fall {
+    position: absolute;
+    top: -12vh;
+    left: var(--fall-left);
+    width: var(--fall-size);
+    height: auto;
+    opacity: var(--fall-opacity);
+    will-change: transform;
+    animation: seasonal-xmas-fall var(--fall-duration) linear var(--fall-delay) infinite;
+}
+
+.seasonal-xmas-flyer {
+    position: absolute;
+    left: 0;
+    top: var(--fly-lane);
+    width: var(--fly-size);
+    height: auto;
+    opacity: 0;
+    will-change: translate, transform;
+    animation:
+        seasonal-xmas-fly var(--fly-period) linear var(--fly-delay) infinite,
+        seasonal-xmas-bob var(--fly-bob) ease-in-out infinite alternate;
+}
+
+@keyframes seasonal-snow-fall {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(var(--snow-sway), 55vh, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 108vh, 0);
+    }
+}
+
+@keyframes seasonal-xmas-fall {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(-14deg);
+    }
+
+    25% {
+        transform: translate3d(var(--fall-sway), 28vh, 0) rotate(14deg);
+    }
+
+    50% {
+        transform: translate3d(0, 56vh, 0) rotate(-12deg);
+    }
+
+    75% {
+        transform: translate3d(var(--fall-sway), 84vh, 0) rotate(12deg);
+    }
+
+    100% {
+        transform: translate3d(0, 118vh, 0) rotate(-14deg);
+    }
+}
+
+@keyframes seasonal-xmas-fly {
+    0%, 2% {
+        opacity: 0;
+        translate: var(--fly-from) 0;
+    }
+
+    3% {
+        opacity: 1;
+    }
+
+    21% {
+        opacity: 1;
+        translate: var(--fly-to) 0;
+    }
+
+    22%, 100% {
+        opacity: 0;
+        translate: var(--fly-to) 0;
+    }
+}
+
+@keyframes seasonal-xmas-bob {
+    from {
+        transform: translateY(-1.2vh) rotate(-3deg);
+    }
+
+    to {
+        transform: translateY(1.2vh) rotate(3deg);
+    }
+}
+
 @keyframes halloween-cartoon-dash {
     0%, 2% {
         opacity: 0;
@@ -1074,7 +1247,7 @@ body[data-seasonal-effect="halloween"] > .seasonal-effect::before {
     animation: seasonal-leaf-fall var(--leaf-duration) linear var(--leaf-delay) infinite;
 }
 
-body:not([data-seasonal-effect="autumn-leaves"]):not([data-seasonal-effect="halloween"]) .seasonal-effect {
+body:not([data-seasonal-effect="autumn-leaves"]):not([data-seasonal-effect="halloween"]):not([data-seasonal-effect="christmas"]) .seasonal-effect {
     display: none;
 }
 
@@ -1109,6 +1282,10 @@ body:not([data-seasonal-effect="autumn-leaves"]):not([data-seasonal-effect="hall
 @media (max-width: 700px) {
     .seasonal-leaf {
         filter: none;
+    }
+
+    .seasonal-xmas-garland-top {
+        width: 78vw;
     }
 
     .seasonal-halloween-decoration {

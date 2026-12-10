@@ -1,7 +1,84 @@
 function ninetteInitializeSeasonalEffect() {
     const effect = document.body.dataset.seasonalEffect;
     const container = document.querySelector(".seasonal-effect");
-    if (!container || !["autumn-leaves", "halloween"].includes(effect)) return;
+    if (!container || !["autumn-leaves", "halloween", "christmas"].includes(effect)) return;
+
+    if (effect === "christmas") {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const mobile = window.matchMedia("(max-width: 700px)").matches;
+        const fragment = document.createDocumentFragment();
+        const add = function (className, name, styles) {
+            const image = document.createElement("img");
+            image.className = className;
+            image.src = "images/christmas/" + name + ".webp";
+            image.alt = "";
+            image.draggable = false;
+            Object.entries(styles || {}).forEach(function ([property, value]) {
+                image.style.setProperty(property, value);
+            });
+            fragment.appendChild(image);
+        };
+
+        (mobile
+            ? ["garland-top", "snowman", "gingerbread-house"]
+            : ["garland-top", "garland-left", "garland-right", "garland-bottom", "snowman", "gift", "gingerbread-house", "rocking-horse"]
+        ).forEach(function (name) {
+            add("seasonal-xmas-static seasonal-xmas-" + name, name);
+        });
+
+        if (!reducedMotion) {
+            for (let i = 0; i < (mobile ? 14 : 36); i++) {
+                const flake = document.createElement("span");
+                flake.className = "seasonal-snowflake";
+                flake.style.setProperty("--snow-left", ((i * 29) % 100) + "%");
+                flake.style.setProperty("--snow-size", (3 + (i * 5) % 6) + "px");
+                flake.style.setProperty("--snow-duration", (9 + (i * 7) % 11) + "s");
+                flake.style.setProperty("--snow-delay", "-" + ((i * 13) % 20) + "s");
+                flake.style.setProperty("--snow-sway", (i % 2 ? 1 : -1) * (2 + i % 4) + "vw");
+                flake.style.setProperty("--snow-opacity", (.5 + (i % 5) * .1).toFixed(2));
+                fragment.appendChild(flake);
+            }
+
+            const ornaments = ["star", "cookie-snowflake", "ornament", "bells", "gingerbread-man", "holly-bow", "mistletoe"];
+            for (let i = 0; i < (mobile ? 6 : 12); i++) {
+                add("seasonal-xmas-fall", ornaments[i % ornaments.length], {
+                    "--fall-left": ((i * 8 + 3) % 94) + "%",
+                    "--fall-size": mobile ? "clamp(30px, 9vw, 44px)" : "clamp(38px, 4vw, 68px)",
+                    "--fall-duration": (16 + (i * 5) % 9) + "s",
+                    "--fall-delay": "-" + ((i * 7) % 22) + "s",
+                    "--fall-sway": (i % 2 ? 1 : -1) * (3 + i % 3) + "vw",
+                    "--fall-opacity": (.8 + (i % 3) * .08).toFixed(2)
+                });
+            }
+
+            const reindeerSize = mobile ? "clamp(48px, 15vw, 70px)" : "clamp(70px, 9vw, 130px)";
+            const flyers = [
+                { name: "reindeer", dir: 1, lane: "17vh", size: reindeerSize, delay: 2, bob: 1.1 },
+                { name: "reindeer", dir: 1, lane: "18vh", size: reindeerSize, delay: 2.7, bob: 1.35 },
+                { name: "sleigh", dir: 1, lane: "19vh", size: mobile ? "clamp(70px, 22vw, 100px)" : "clamp(100px, 14vw, 200px)", delay: 3.9, bob: 1.5 }
+            ];
+            if (!mobile) {
+                flyers.push(
+                    { name: "cardinal", dir: 1, lane: "62vh", size: "clamp(48px, 6vw, 86px)", delay: 22, bob: .9 },
+                    { name: "robin", dir: 1, lane: "74vh", size: "clamp(48px, 6vw, 86px)", delay: 36, bob: 1 }
+                );
+            }
+            flyers.forEach(function (flyer) {
+                add("seasonal-xmas-flyer", flyer.name, {
+                    "--fly-lane": flyer.lane,
+                    "--fly-size": flyer.size,
+                    "--fly-delay": flyer.delay + "s",
+                    "--fly-period": "50s",
+                    "--fly-bob": flyer.bob + "s",
+                    "--fly-from": flyer.dir < 0 ? "115vw" : "-40vw",
+                    "--fly-to": flyer.dir < 0 ? "-40vw" : "115vw"
+                });
+            });
+        }
+
+        container.appendChild(fragment);
+        return;
+    }
 
     if (effect === "halloween") {
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
